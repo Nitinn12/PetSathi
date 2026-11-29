@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -129,6 +129,31 @@
         gap: 5px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
       }
+      .dog-card-badge i {
+        display: inline-block;
+        flex-shrink: 0;
+        width: 1.15em;
+        font-size: 0.85rem;
+        text-align: center;
+      }
+      .dog-card[data-category="breeds"] .dog-card-badge i {
+        color: #2f8f5b;
+      }
+      .dog-card[data-category="nutrition"] .dog-card-badge i {
+        color: #d9731f;
+      }
+      .dog-card[data-category="walking"] .dog-card-badge i {
+        color: #2a7fc4;
+      }
+      .dog-card[data-category="grooming"] .dog-card-badge i {
+        color: #128aa0;
+      }
+      .dog-card[data-category="health"] .dog-card-badge i {
+        color: #d23f5b;
+      }
+      .dog-card[data-category="training"] .dog-card-badge i {
+        color: #7a56c8;
+      }
       .dog-card-body {
         padding: 24px;
         display: flex;
@@ -178,6 +203,9 @@
         padding: 30px;
         display: flex;
         flex-direction: column;
+        container-type: inline-size;
+        text-align: center;
+        overflow-wrap: break-word;
         transition:
           transform 0.25s ease,
           box-shadow 0.25s ease;
@@ -195,10 +223,11 @@
         display: grid;
         place-items: center;
         font-size: 1.4rem;
-        margin-bottom: 18px;
+        margin: 0 auto 18px;
       }
       .quick-info-card h3 {
-        font-size: 1.25rem;
+        font-size: 1.15rem;
+        font-size: clamp(0.85rem, 6cqw, 1.25rem);
         margin: 0 0 12px;
         color: var(--ink);
       }
@@ -217,6 +246,7 @@
         gap: 10px;
         border-top: 1px solid var(--line);
         padding-top: 16px;
+        text-align: left;
       }
       .quick-info-list li {
         display: flex;
@@ -226,10 +256,28 @@
         color: var(--ink);
         line-height: 1.5;
       }
-      .quick-info-list li span {
-        color: var(--green);
-        font-weight: 700;
+      .quick-info-list li i {
+        display: inline-flex;
+        align-items: center;
         flex-shrink: 0;
+        height: 1.275rem;
+        font-size: 0.95rem;
+        color: var(--green);
+      }
+      @media (min-width: 1101px) {
+        .quick-info-card h3 {
+          white-space: nowrap;
+        }
+      }
+      @media (min-width: 641px) and (max-width: 960px) {
+        .quick-info-card h3 {
+          font-size: clamp(0.85rem, calc(3vw - 5.7px), 1.25rem);
+        }
+      }
+      @media (max-width: 640px) {
+        .quick-info-card h3 {
+          font-size: clamp(0.95rem, 6cqw, 1.25rem);
+        }
       }
 
       /* Signature Section Heading Cards matching Riya's reference */
@@ -505,6 +553,7 @@
         font-weight: 700;
         letter-spacing: 1.2px;
         text-transform: uppercase;
+        white-space: nowrap;
         box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
       }
 
@@ -535,47 +584,69 @@
         position: relative;
         z-index: 1;
         display: grid;
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 14px;
         margin: 0;
       }
 
       .guide-nav-item {
+        -webkit-appearance: none;
+        appearance: none;
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: 10px;
-        padding: 9px 16px 9px 9px;
+        min-width: 0;
+        min-height: 56px;
+        margin: 0;
+        padding: 8px 16px 8px 8px;
         background: #edf7f0;
         border: 1px solid #cce4d2;
         border-radius: 9999px;
-        text-decoration: none;
+        color: #1c2b20;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
         transition:
           transform 0.2s ease,
           box-shadow 0.2s ease,
           border-color 0.2s ease,
-          background 0.2s ease;
-        min-width: 0;
-        cursor: pointer;
+          background 0.2s ease,
+          color 0.2s ease;
       }
 
-      .guide-nav-item:hover,
-      .guide-nav-item.active-filter {
+      .guide-nav-item:hover {
         background: #e4f4e8;
         border-color: #237847;
         transform: translateY(-2px);
         box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
       }
 
+      .guide-nav-item:focus-visible {
+        outline: 3px solid #1e6f43;
+        outline-offset: 3px;
+      }
+
+      .guide-nav-item.active-filter,
+      .guide-nav-item.active-filter:hover {
+        background: #1e6f43;
+        border-color: #1e6f43;
+        color: #ffffff;
+        transform: none;
+        box-shadow: 0 8px 20px rgba(30, 111, 67, 0.28);
+      }
+
       .guide-nav-icon {
-        width: 38px;
-        height: 38px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         background: #d1ecda;
         color: #1e6f43;
         display: grid;
         place-items: center;
         flex-shrink: 0;
-        font-size: 1rem;
+        font-size: 1.05rem;
         line-height: 1;
         transition:
           background 0.2s ease,
@@ -587,20 +658,37 @@
         line-height: 1;
       }
 
-      .guide-nav-item:hover .guide-nav-icon,
-      .guide-nav-item.active-filter .guide-nav-icon {
+      .guide-nav-item:hover .guide-nav-icon {
         background: #1e6f43;
         color: #ffffff;
       }
 
+      .guide-nav-item.active-filter .guide-nav-icon,
+      .guide-nav-item.active-filter:hover .guide-nav-icon {
+        background: #ffffff;
+        color: #1e6f43;
+      }
+
       .guide-nav-label {
         font-family: "DM Sans", "Manrope", sans-serif !important;
-        font-size: 0.88rem;
+        font-size: 0.92rem;
         font-weight: 700;
-        color: #1c2b20;
+        line-height: 1.2;
+        color: inherit;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .guide-nav-item,
+        .guide-nav-icon {
+          transition: none;
+        }
+
+        .guide-nav-item:hover {
+          transform: none;
+        }
       }
 
       .guides-nav-strip i,
@@ -765,10 +853,6 @@
           grid-column: span 2;
         }
 
-        .guides-nav-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
         .dog-search-filter-wrap {
           flex-direction: column;
           align-items: stretch;
@@ -781,8 +865,7 @@
 
       @media (max-width: 640px) {
         .dog-info-grid,
-        .quick-info-grid,
-        .guides-nav-grid {
+        .quick-info-grid {
           grid-template-columns: 1fr;
         }
 
@@ -794,11 +877,54 @@
           padding: 22px 18px;
         }
 
+        .quick-nav-eyebrow-wrap {
+          gap: 10px;
+        }
+
+        .quick-nav-line {
+          flex: 1 1 0;
+          width: auto;
+          min-width: 0;
+          max-width: 110px;
+        }
+
+        .quick-nav-badge {
+          padding: 6px 12px;
+          letter-spacing: 1px;
+        }
+
+        .guides-nav-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .guide-nav-item {
+          min-height: 52px;
+          padding: 7px 12px 7px 7px;
+          gap: 8px;
+        }
+
+        .guide-nav-icon {
+          width: 34px;
+          height: 34px;
+          font-size: 0.92rem;
+        }
+
+        .guide-nav-label {
+          font-size: 0.85rem;
+        }
+
         .dog-card-media {
           height: 180px;
         }
 
-        
+
+      }
+
+      @media (max-width: 340px) {
+        .guides-nav-grid {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
@@ -809,7 +935,7 @@
       <section class="hero section-wrap" id="dog-hero">
         <div class="hero-copy">
           <div class="dog-badge-strip">
-            🐾 PetSathi • Canine Companion Guide
+            ðŸ¾ PetSathi â€¢ Canine Companion Guide
           </div>
           <h1>Everything You Need to Know About <em>Dogs</em></h1>
           <p>
@@ -821,17 +947,17 @@
           </p>
           <div class="hero-actions">
             <a class="button" href="breeds.html" id="hero-cta-breeds"
-              >Explore Dog Breeds ↗</a
+              >Explore Dog Breeds â†—</a
             >
             <a
               class="button button-outline"
               href="#dog-topics"
               id="hero-cta-topics"
-              >Explore Care Topics ↓</a
+              >Explore Care Topics â†“</a
             >
           </div>
           <div class="hero-note">
-            ♥ &nbsp; Dedicated to happy paws and wagging tails.
+            â™¥ &nbsp; Dedicated to happy paws and wagging tails.
           </div>
         </div>
 
@@ -888,72 +1014,95 @@
           </h3>
         </div>
 
-        <div class="guides-nav-grid">
-          <div
+        <div
+          class="guides-nav-grid"
+          role="group"
+          aria-label="Filter dog topics by chapter"
+        >
+
+          <button
+            type="button"
             class="guide-nav-item filter-trigger"
             data-filter="breeds"
             id="hub-link-breeds"
+            aria-pressed="false"
+            aria-controls="dog-topics"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-dog" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Breeds</span>
-          </div>
+          </button>
 
-          <div
+          <button
+            type="button"
             class="guide-nav-item filter-trigger"
             data-filter="nutrition"
             id="hub-link-food"
+            aria-pressed="false"
+            aria-controls="dog-topics"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-bowl-food" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Nutrition</span>
-          </div>
+          </button>
 
-          <div
+          <button
+            type="button"
             class="guide-nav-item filter-trigger"
             data-filter="walking"
             id="hub-link-walking"
+            aria-pressed="false"
+            aria-controls="dog-topics"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-person-walking" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Exercise</span>
-          </div>
+          </button>
 
-          <div
+          <button
+            type="button"
             class="guide-nav-item filter-trigger"
             data-filter="grooming"
             id="hub-link-care"
+            aria-pressed="false"
+            aria-controls="dog-topics"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-bath" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Grooming</span>
-          </div>
+          </button>
 
-          <div
+          <button
+            type="button"
             class="guide-nav-item filter-trigger"
             data-filter="health"
             id="hub-link-health"
+            aria-pressed="false"
+            aria-controls="dog-topics"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Health</span>
-          </div>
+          </button>
 
-          <div
+          <button
+            type="button"
             class="guide-nav-item filter-trigger"
             data-filter="training"
             id="hub-link-behaviour"
+            aria-pressed="false"
+            aria-controls="dog-topics"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-brain" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Training</span>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -1046,7 +1195,10 @@
         <div class="dog-info-grid">
           <article class="dog-card" data-category="breeds" id="card-breeds">
             <div class="dog-card-media">
-              <span class="dog-card-badge">🐕 Breeds</span>
+              <span class="dog-card-badge">
+                <i class="fa-solid fa-dog" aria-hidden="true"></i>
+                Breeds
+              </span>
               <img
                 src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=85"
                 alt="Friendly Golden Retriever sitting patiently outdoors"
@@ -1057,19 +1209,22 @@
               <h3>Dog Breeds</h3>
               <p>
                 Different dog breeds and their characteristics. Discover popular
-                breeds—from friendly Golden Retrievers and intelligent German
+                breedsâ€”from friendly Golden Retrievers and intelligent German
                 Shepherds to loyal Labradors and energetic Beagles. Learn about
                 temperaments, sizes, and home suitability.
               </p>
               <a class="dog-card-link" href="breeds.html" id="link-card-breeds"
-                >Explore Dog Breeds ↗</a
+                >Explore Dog Breeds â†—</a
               >
             </div>
           </article>
 
           <article class="dog-card" data-category="nutrition" id="card-nutrition">
             <div class="dog-card-media">
-              <span class="dog-card-badge">🥣 Nutrition</span>
+              <span class="dog-card-badge">
+                <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
+                Nutrition
+              </span>
               <img
                 src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=700&q=85"
                 alt="Healthy and balanced dog food meal prepared in a bowl"
@@ -1088,14 +1243,17 @@
                 class="dog-card-link"
                 href="food.html"
                 id="link-card-nutrition"
-                >Explore Nutrition & Diet ↗</a
+                >Explore Nutrition & Diet â†—</a
               >
             </div>
           </article>
 
           <article class="dog-card" data-category="walking" id="card-walking">
             <div class="dog-card-media">
-              <span class="dog-card-badge">🎾 Exercise</span>
+              <span class="dog-card-badge">
+                <i class="fa-solid fa-person-walking" aria-hidden="true"></i>
+                Exercise
+              </span>
               <img
                 src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=700&q=85"
                 alt="Dog companion walking along a scenic nature path on a leash"
@@ -1114,14 +1272,17 @@
                 class="dog-card-link"
                 href="walking.html"
                 id="link-card-walking"
-                >Explore Exercise & Walking ↗</a
+                >Explore Exercise & Walking â†—</a
               >
             </div>
           </article>
 
           <article class="dog-card" data-category="grooming" id="card-grooming">
             <div class="dog-card-media">
-              <span class="dog-card-badge">🛁 Grooming</span>
+              <span class="dog-card-badge">
+                <i class="fa-solid fa-bath" aria-hidden="true"></i>
+                Grooming
+              </span>
               <img
                 src="https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=700&q=85"
                 alt="Freshly bathed dog comfortably wrapped in a soft warm towel"
@@ -1137,14 +1298,17 @@
                 clipping, ear cleansing, and canine dental hygiene.
               </p>
               <a class="dog-card-link" href="care.html" id="link-card-grooming"
-                >Explore Grooming & Care ↗</a
+                >Explore Grooming & Care â†—</a
               >
             </div>
           </article>
 
           <article class="dog-card" data-category="health" id="card-health">
             <div class="dog-card-media">
-              <span class="dog-card-badge">🩺 Wellness</span>
+              <span class="dog-card-badge">
+                <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+                Wellness
+              </span>
               <img
                 src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=700&q=85"
                 alt="Dog Health & Wellness"
@@ -1160,14 +1324,17 @@
                 build healthy habits and provide age-appropriate preventive care.
               </p>
               <a class="dog-card-link" href="health.html" id="link-card-health"
-                >Explore Health & Wellness →</a
+                >Explore Health & Wellness â†’</a
               >
             </div>
           </article>
 
           <article class="dog-card" data-category="training" id="card-training">
             <div class="dog-card-media">
-              <span class="dog-card-badge">🧠 Behaviour</span>
+              <span class="dog-card-badge">
+                <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                Behaviour
+              </span>
               <img
                 src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=700&q=85"
                 alt="Attentive dog focused on trainer during positive reinforcement training"
@@ -1187,7 +1354,7 @@
                 class="dog-card-link"
                 href="training.html"
                 id="link-card-training"
-                >Explore Training & Behaviour ↗</a
+                >Explore Training & Behaviour â†—</a
               >
             </div>
           </article>
@@ -1280,19 +1447,23 @@
               </p>
               <ul class="quick-info-list">
                 <li>
-                  <span>✓</span> Unconditional love, loyalty, and affectionate
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Unconditional love, loyalty, and affectionate
                   bonding with all family members.
                 </li>
                 <li>
-                  <span>✓</span> Encourages a healthier, more active daily
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Encourages a healthier, more active daily
                   lifestyle through walks and play.
                 </li>
                 <li>
-                  <span>✓</span> Proven to reduce stress, ease feelings of
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Proven to reduce stress, ease feelings of
                   loneliness, and boost overall mood.
                 </li>
                 <li>
-                  <span>✓</span> Natural protectors with keen sensory awareness
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Natural protectors with keen sensory awareness
                   and protective instincts.
                 </li>
               </ul>
@@ -1310,19 +1481,23 @@
               </p>
               <ul class="quick-info-list">
                 <li>
-                  <span>✓</span> Providing high-quality, balanced nutrition and
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Providing high-quality, balanced nutrition and
                   clean, fresh water at all times.
                 </li>
                 <li>
-                  <span>✓</span> Ensuring sufficient daily exercise, outdoor
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Ensuring sufficient daily exercise, outdoor
                   walks, and mental enrichment.
                 </li>
                 <li>
-                  <span>✓</span> Creating a safe, warm, and loving indoor and
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Creating a safe, warm, and loving indoor and
                   outdoor living environment.
                 </li>
                 <li>
-                  <span>✓</span> Dedicated positive training, socialization, and
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Dedicated positive training, socialization, and
                   proper identification or microchipping.
                 </li>
               </ul>
@@ -1340,19 +1515,23 @@
               </p>
               <ul class="quick-info-list">
                 <li>
-                  <span>✓</span> Annual or bi-annual veterinary wellness
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Annual or bi-annual veterinary wellness
                   checkups and timely vaccinations.
                 </li>
                 <li>
-                  <span>✓</span> Continuous parasite prevention against fleas,
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Continuous parasite prevention against fleas,
                   ticks, and internal parasites.
                 </li>
                 <li>
-                  <span>✓</span> Regular dental care to prevent gum disease and
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Regular dental care to prevent gum disease and
                   preserve cardiac health.
                 </li>
                 <li>
-                  <span>✓</span> Routine coat grooming and paw inspections to
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  Routine coat grooming and paw inspections to
                   spot any changes early.
                 </li>
               </ul>
@@ -1378,7 +1557,7 @@
             class="button button-light"
             href="../../walker/dogs.html"
             id="cta-find-walker"
-            >Find a Dog Walker ↗</a
+            >Find a Dog Walker â†—</a
           >
           <a
             class="button button-outline"
@@ -1408,6 +1587,14 @@
       const filterTriggers = document.querySelectorAll(".filter-trigger");
       const resetFilterBtn = document.getElementById("resetFilterBtn");
 
+      function setActiveTrigger(activeTrigger) {
+        filterTriggers.forEach((t) => {
+          const isActive = t === activeTrigger;
+          t.classList.toggle("active-filter", isActive);
+          t.setAttribute("aria-pressed", String(isActive));
+        });
+      }
+
       function filterCards(category) {
         dogCards.forEach((card) => {
           const cardCat = card.getAttribute("data-category");
@@ -1422,7 +1609,7 @@
       if (searchInput) {
         searchInput.addEventListener("input", (e) => {
           const query = e.target.value.toLowerCase().trim();
-          filterTriggers.forEach((t) => t.classList.remove("active-filter"));
+          setActiveTrigger(null);
 
           dogCards.forEach((card) => {
             const title = card.querySelector("h3").textContent.toLowerCase();
@@ -1443,8 +1630,7 @@
           e.preventDefault();
           const category = trigger.getAttribute("data-filter");
 
-          filterTriggers.forEach((t) => t.classList.remove("active-filter"));
-          trigger.classList.add("active-filter");
+          setActiveTrigger(trigger);
 
           if (searchInput) searchInput.value = "";
           filterCards(category);
@@ -1459,7 +1645,7 @@
       if (resetFilterBtn) {
         resetFilterBtn.addEventListener("click", () => {
           if (searchInput) searchInput.value = "";
-          filterTriggers.forEach((t) => t.classList.remove("active-filter"));
+          setActiveTrigger(null);
           filterCards(null);
         });
       }
