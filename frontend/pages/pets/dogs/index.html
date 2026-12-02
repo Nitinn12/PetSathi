@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -175,6 +175,8 @@
       .dog-card-link {
         display: inline-flex;
         align-items: center;
+        justify-content: flex-start;
+        text-align: left;
         gap: 6px;
         font-size: 0.88rem;
         font-weight: 700;
@@ -594,7 +596,7 @@
         appearance: none;
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 10px;
         min-width: 0;
         min-height: 56px;
@@ -918,7 +920,7 @@
           height: 180px;
         }
 
-
+        
       }
 
       @media (max-width: 340px) {
@@ -935,7 +937,8 @@
       <section class="hero section-wrap" id="dog-hero">
         <div class="hero-copy">
           <div class="dog-badge-strip">
-            ðŸ¾ PetSathi â€¢ Canine Companion Guide
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            PetSathi &bull; Canine Companion Guide
           </div>
           <h1>Everything You Need to Know About <em>Dogs</em></h1>
           <p>
@@ -947,17 +950,20 @@
           </p>
           <div class="hero-actions">
             <a class="button" href="breeds.html" id="hero-cta-breeds"
-              >Explore Dog Breeds â†—</a
-            >
+              >Explore Dog Breeds
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+            ></a>
             <a
               class="button button-outline"
               href="#dog-topics"
               id="hero-cta-topics"
-              >Explore Care Topics â†“</a
-            >
+              >Explore Care Topics
+              <i class="fa-solid fa-arrow-down" aria-hidden="true"></i
+            ></a>
           </div>
           <div class="hero-note">
-            â™¥ &nbsp; Dedicated to happy paws and wagging tails.
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            Dedicated to happy paws and wagging tails.
           </div>
         </div>
 
@@ -1209,13 +1215,14 @@
               <h3>Dog Breeds</h3>
               <p>
                 Different dog breeds and their characteristics. Discover popular
-                breedsâ€”from friendly Golden Retrievers and intelligent German
+                breeds&mdash;from friendly Golden Retrievers and intelligent German
                 Shepherds to loyal Labradors and energetic Beagles. Learn about
                 temperaments, sizes, and home suitability.
               </p>
               <a class="dog-card-link" href="breeds.html" id="link-card-breeds"
-                >Explore Dog Breeds â†—</a
-              >
+                >Explore Dog Breeds
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+              ></a>
             </div>
           </article>
 
@@ -1243,8 +1250,9 @@
                 class="dog-card-link"
                 href="food.html"
                 id="link-card-nutrition"
-                >Explore Nutrition & Diet â†—</a
-              >
+                >Explore Nutrition & Diet
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+              ></a>
             </div>
           </article>
 
@@ -1272,8 +1280,9 @@
                 class="dog-card-link"
                 href="walking.html"
                 id="link-card-walking"
-                >Explore Exercise & Walking â†—</a
-              >
+                >Explore Exercise & Walking
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+              ></a>
             </div>
           </article>
 
@@ -1298,8 +1307,9 @@
                 clipping, ear cleansing, and canine dental hygiene.
               </p>
               <a class="dog-card-link" href="care.html" id="link-card-grooming"
-                >Explore Grooming & Care â†—</a
-              >
+                >Explore Grooming & Care
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+              ></a>
             </div>
           </article>
 
@@ -1324,8 +1334,9 @@
                 build healthy habits and provide age-appropriate preventive care.
               </p>
               <a class="dog-card-link" href="health.html" id="link-card-health"
-                >Explore Health & Wellness â†’</a
-              >
+                >Explore Health & Wellness
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+              ></a>
             </div>
           </article>
 
@@ -1354,8 +1365,9 @@
                 class="dog-card-link"
                 href="training.html"
                 id="link-card-training"
-                >Explore Training & Behaviour â†—</a
-              >
+                >Explore Training & Behaviour
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+              ></a>
             </div>
           </article>
         </div>
@@ -1557,8 +1569,9 @@
             class="button button-light"
             href="../../walker/dogs.html"
             id="cta-find-walker"
-            >Find a Dog Walker â†—</a
-          >
+            >Find a Dog Walker
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+          ></a>
           <a
             class="button button-outline"
             href="../../services/dog-walking.html"
