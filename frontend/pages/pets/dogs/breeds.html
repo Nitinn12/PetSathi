@@ -594,9 +594,14 @@
       }
       .breed-image-wrap {
         position: relative;
-        height: 200px;
+        aspect-ratio: 4 / 3;
         overflow: hidden;
         background: #f0f3eb;
+      }
+      @supports not (aspect-ratio: 4 / 3) {
+        .breed-image-wrap {
+          height: 260px;
+        }
       }
       .breed-image {
         width: 100%;
